@@ -1380,6 +1380,155 @@ h1{font-size:clamp(42px,6.2vw,104px)}
 .cine::before{filter:none!important;background:radial-gradient(closest-side,rgba(233,168,214,.2),rgba(159,176,255,.12) 55%,transparent)!important}
 .tw .tile{box-shadow:none}.tw .tile:hover{box-shadow:0 0 0 2px #fff}.tw-col{will-change:transform}
 .ps-card::after{content:"";position:absolute;inset:0;background:#05060f;opacity:var(--dim,0);pointer-events:none;z-index:5}
+
+/* v67 Brief2web scene */
+.bwsec{position:relative;padding:clamp(70px,8vw,130px) var(--pad);zoom:.85;overflow:hidden;overflow:clip;--ac:#8fd19a}
+@media(min-width:1001px){.bwsec{padding-left:calc(var(--pad) / .85);padding-right:calc(var(--pad) / .85)}}
+.bwsec>*{position:relative}
+@media(min-width:1001px){.bwsec .sec-top{flex-wrap:nowrap;margin-bottom:26px}}
+.bwsec .bw-glow{position:absolute;right:-6%;top:8%;width:74%;height:56%;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.2;transition:opacity .8s;pointer-events:none}
+.bw-stage{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;min-height:clamp(500px,43vw,680px)}
+.bw-mic{display:flex;align-items:center;gap:20px;margin-bottom:26px}
+.bw-orb{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#0b0c1d;box-shadow:0 0 0 0 rgba(233,168,214,.5)}
+.bw-orb svg{width:27px;height:27px}
+.bw-wave{display:flex;align-items:center;gap:4px;height:44px}
+.bw-wave i{width:3px;height:100%;border-radius:3px;background:var(--grad);transform:scaleY(.08);transition:transform .5s}
+.bw-stage.say .bw-wave i{animation:bwwave .7s ease-in-out infinite alternate;animation-delay:calc(var(--n) * -93ms)}
+.bw-stage.say .bw-orb{animation:bworb 1.4s ease-out infinite}
+@keyframes bwwave{from{transform:scaleY(.1)}to{transform:scaleY(var(--a))}}
+@keyframes bworb{to{box-shadow:0 0 0 22px rgba(233,168,214,0)}}
+.bw-says{display:grid}
+.bw-say{grid-area:1/1;max-width:26ch;margin:0;font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.05vw,34px);line-height:1.38;letter-spacing:-.015em;color:#eef0ff;visibility:hidden}
+.bw-say.on{visibility:visible}
+.bw-say span{opacity:0;transition:opacity .3s}
+.bw-say .k{color:var(--ac)}
+.bw-stage.say .bw-say.on span,.bw-stage.fin .bw-say.on span{opacity:1}
+.bw-stage.say .bw-say.on span{transition-delay:calc(var(--n) * 105ms)}
+.bw-open{display:inline-flex;align-items:center;gap:14px;margin-top:32px;padding:8px 8px 8px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#eef0ff;text-decoration:none;font-family:var(--disp);font-weight:500;font-size:15px;transition:background .3s,border-color .3s}
+.bw-open b{font-weight:600;color:var(--ac)}
+.bw-open i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#0b0c1d;font-weight:700}
+.bw-open:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.bw-right{position:relative;perspective:2000px;perspective-origin:40% 40%}
+.bw-plane{position:relative;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-11deg);transition:transform 1.5s cubic-bezier(.2,.75,.2,1);border-radius:16px;background:#1a1c36;box-shadow:0 70px 110px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.12)}
+.bw-stage.x .bw-plane{transform:translateY(5%) rotateX(48deg) rotateZ(-26deg) scale(.8)}
+.bw-bar{display:flex;gap:7px;padding:12px 16px}.bw-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.bw-view{position:relative;aspect-ratio:1280/860;transform-style:preserve-3d}
+.bw-site{position:absolute;inset:0;transform-style:preserve-3d;visibility:hidden;border-radius:0 0 16px 16px;background:var(--base)}
+.bw-site.on{visibility:visible}
+.bw-site>i{position:absolute;display:block;background-repeat:no-repeat;opacity:0;border-radius:4px;transform:translateZ(calc(var(--z) * var(--zk,1.12)));transition:transform .85s cubic-bezier(.3,.8,.2,1),opacity .5s,box-shadow .6s;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),-22px 34px 44px -12px rgba(5,6,20,.5);transition-delay:calc(var(--n) * 90ms)}
+.bw-stage.say .bw-site.on>i{opacity:1;transition-delay:calc(var(--n) * 330ms + 250ms)}
+.bw-stage.fin .bw-site.on>i{opacity:1;transform:none;box-shadow:none;transition-delay:calc(var(--n) * 80ms)}
+.bw-stage.x .bw-site{background:linear-gradient(rgba(159,176,255,.16) 1px,transparent 1px) 0 0/100% 10%,linear-gradient(90deg,rgba(159,176,255,.16) 1px,transparent 1px) 0 0/8.333% 100%,linear-gradient(135deg,color-mix(in srgb,var(--ac) 20%,#15172f),#15172f)}
+.bw-site>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:0 0 16px 16px;opacity:0;transition:opacity .35s}
+.bw-stage.fin .bw-site.on>img{opacity:1;transition-delay:1.15s}
+.bw-stage.pan .bw-site.on>img{transition:opacity .35s,object-position 6.4s cubic-bezier(.45,.05,.35,1);object-position:50% 100%}
+.bw-stage.pan .bw-site.on>i{visibility:hidden}
+.bw-phone{position:absolute;right:-2.5%;bottom:-7%;width:21%;aspect-ratio:390/844;padding:0;border-radius:26px;overflow:hidden;background:#000;border:6px solid #15161f;box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 50px 70px -24px rgba(0,0,0,.95);opacity:0;transform:translateY(90px) rotate(9deg);transition:opacity .5s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.bw-stage.fin .bw-phone{opacity:1;transform:rotate(4deg);transition-delay:1s}
+.bw-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
+.bw-phone img.on{opacity:1}
+.bw-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(40px,4vw,66px)}
+.bw-chips button{display:flex;align-items:center;gap:14px;padding:9px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink-2);font:500 15px/1.25 var(--disp);text-align:left;cursor:pointer;min-width:0;transition:border-color .3s,background .3s,color .3s}
+.bw-chips b{font-weight:500}
+.bw-chips img{flex:none;width:42%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:9px}
+.bw-chips button:hover{background:rgba(255,255,255,.08);color:#fff}
+.bw-chips button.on{border-color:var(--ac);background:rgba(255,255,255,.08);color:#fff}
+.bw-chips button:focus-visible,.bw-p:focus-visible,.bw-open:focus-visible{outline:2px solid #9fb0ff;outline-offset:3px}
+.bw-in{display:flex;align-items:center;gap:16px;margin:clamp(60px,6vw,96px) 0 24px}
+.bw-in img{border-radius:0}
+.bw-in h3{margin:0;font-family:var(--disp);font-weight:600;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
+.bw-in span{margin-left:auto;color:var(--ink-3);font-size:14px}
+.bw-ps{display:flex;gap:14px;height:clamp(440px,38vw,620px)}
+.bw-p{position:relative;flex:1;min-width:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#12132a;cursor:pointer;outline:none;transition:flex .8s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.bw-p.on{flex:6;cursor:default;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.bw-p>img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;min-width:100%;object-fit:cover;object-position:0 0;opacity:.3;transition:opacity .6s}
+.bw-p.on>img{opacity:1}
+.bw-p:not(.on):hover>img{opacity:.5}
+.bw-p::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,10,26,.98) 0,rgba(9,10,26,.95) 21%,transparent 40%)}
+.bw-pc{position:absolute;z-index:2;left:0;right:0;bottom:28px;display:grid;place-items:center;transition:opacity .3s}
+.bw-pc b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--disp);font-weight:600;font-size:18px;white-space:nowrap;color:#eef0ff}
+.bw-p.on .bw-pc{opacity:0}
+.bw-po{position:absolute;z-index:2;left:32px;right:32px;bottom:28px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .5s;pointer-events:none}
+.bw-p.on .bw-po{opacity:1;transform:none;transition-delay:.3s}
+.bw-po h3{margin:0 0 6px;font-family:var(--disp);font-weight:600;font-size:25px;letter-spacing:-.02em;color:var(--c)}
+.bw-po p{margin:0;max-width:62ch;color:#dfe1f3;font-size:16px;line-height:1.55}
+.bw-cat{display:inline-flex;align-items:center;gap:10px;margin-bottom:20px;padding:9px 18px 9px 12px;border-radius:999px;background:var(--grad);color:#0b0c1d;font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:-.01em;box-shadow:0 14px 40px -14px rgba(233,168,214,.7)}
+.bw-cat i{font-style:normal;font-size:15px}
+.bw-cat span{padding-left:11px;border-left:1.5px solid rgba(11,12,29,.3);font-weight:500}
+.bwsec .h{text-wrap:balance}
+.bw-facts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 0;color:var(--ink-2);font-size:15px}
+.bw-facts li{display:flex;align-items:baseline;gap:9px;padding:0 26px;border-left:1px solid rgba(255,255,255,.16)}
+.bw-facts li:first-child{padding-left:0;border:0}
+.bw-facts b{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.02em;color:#fff}
+.bw-left{display:flex;flex-direction:column;align-items:flex-start}
+.bw-try{margin-top:14px}
+@media(max-width:1000px){
+ .bw-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:34px}.bw-facts li{padding:0;border:0;flex-direction:column;gap:2px}
+ .bw-stage{grid-template-columns:1fr;gap:44px;min-height:0;--zk:.75}
+ .bw-say{max-width:none}
+ .bw-stage.x .bw-right{margin-top:0}
+ .bw-says{min-height:0}
+ .bw-stage.x .bw-plane{transform:rotateX(42deg) rotateZ(-20deg) scale(.8) translateY(9%)}
+ .bw-plane{transform:none}
+ .bw-phone{right:-1%;bottom:-16%;width:25%;border-width:4px;border-radius:18px}
+ .bw-chips{display:flex;overflow-x:auto;margin-top:80px;padding-bottom:6px;scrollbar-width:none}
+ .bw-chips button{flex:0 0 200px}
+ .bw-in{flex-wrap:wrap}.bw-in span{margin-left:0;flex-basis:100%}
+ .bw-ps{flex-direction:column;height:auto}
+ .bw-p,.bw-p.on{flex:none;transition:none}.bw-p{height:66px}.bw-p.on{height:400px}
+ .bw-p>img{height:auto;width:100%}.bw-p.on>img{height:270px;width:auto}
+ .bw-pc{inset:0;bottom:0}.bw-pc b{writing-mode:horizontal-tb;transform:none}
+ .bw-po{left:20px;right:20px;bottom:20px}
+}
+/* Brief2web test version */
+.b2t{position:fixed;inset:0;z-index:9999;display:none;padding:clamp(8px,2vw,26px);background:rgba(4,5,16,.82)}
+.b2t.open{display:grid}
+.b2t-box{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#101129;color:#eef0ff;font-family:Inter,system-ui,sans-serif;box-shadow:0 60px 140px -40px #000}
+.b2t-top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.b2t-top img{width:34px;height:34px;border-radius:0}.b2t-top b{font:600 19px/1 var(--disp)}
+.b2t-top em{font:500 12.5px/1 var(--disp);padding:7px 11px;border-radius:99px;background:#d8ef97;color:#172829}
+.b2t-dev{margin-left:auto;display:flex;padding:4px;border-radius:12px;background:rgba(255,255,255,.07)}
+.b2t button{font-family:var(--disp);cursor:pointer}
+.b2t-dev button{border:0;background:none;color:#c9cce6;padding:8px 14px;border-radius:9px;font-size:14px}.b2t-dev button.on{background:rgba(255,255,255,.17);color:#fff}
+.b2t-x{width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:21px;line-height:1}
+.b2t-side{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px;border-right:1px solid rgba(255,255,255,.1)}
+.b2t-side label,.b2t-l{display:block;font:500 14px/1.3 var(--disp);color:#c9cce6}
+.b2t-side textarea,.b2t-side input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:11px 13px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:400 15px/1.5 Inter,system-ui,sans-serif}
+.b2t-side textarea{min-height:118px;resize:vertical}
+.b2t-ex{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.b2t-ex button{padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none;color:#dfe1f3;font-size:13px}
+.b2t-ex button.on{background:#eef0ff;color:#101129;border-color:#eef0ff}
+.b2t-go{padding:14px;border:0;border-radius:14px;background:var(--grad);color:#0b0c1d;font-weight:600;font-size:16px}
+.b2t-msg{margin:0;font-size:13.5px;line-height:1.5;color:#b9bcd8}.b2t-msg:empty{display:none}
+.b2t-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b2t-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.b2t-st button{padding:10px 4px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#dfe1f3;font-size:13.5px}
+.b2t-st button.on{border-color:#e9a8d6;background:rgba(233,168,214,.16);color:#fff}
+.b2t-co{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.b2t-co button{height:40px;padding:0;border-radius:11px;border:2px solid rgba(255,255,255,.2);overflow:hidden;display:flex}.b2t-co i{flex:1;height:100%}
+.b2t-co button.on{border-color:#fff;box-shadow:0 0 0 2px #e9a8d6}
+.b2t-shw{position:sticky;bottom:-20px;z-index:2;margin:-16px -8px -20px;padding:26px 8px 24px;background:linear-gradient(transparent,#101129 24px)}
+.b2t-sh{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 14px;border:0;border-radius:14px;background:linear-gradient(100deg,#d8ef97 42%,#fbffe9 50%,#d8ef97 58%) 120% 0/260% 100%;color:#172829;font-weight:600;font-size:16px;animation:b2tshine 3.2s ease-in-out infinite,b2tglow 1.6s ease-in-out infinite alternate;transition:transform .2s}
+.b2t-sh svg{width:20px;height:20px;flex:none;animation:b2ttw 1.6s ease-in-out infinite alternate}
+.b2t-sh:hover{transform:translateY(-2px) scale(1.015)}.b2t-sh:active{transform:scale(.98)}
+@keyframes b2tshine{0%,35%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+@keyframes b2tglow{from{box-shadow:0 0 0 1px rgba(216,239,151,.5),0 0 14px rgba(216,239,151,.28)}to{box-shadow:0 0 0 4px rgba(216,239,151,.2),0 0 34px 4px rgba(216,239,151,.6)}}
+@keyframes b2ttw{from{transform:scale(.85) rotate(-8deg)}to{transform:scale(1.15) rotate(10deg)}}
+.b2t-note{margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;line-height:1.55;color:#a9acc9}
+.b2t-view{position:relative;min-width:0;min-height:0;overflow:hidden;background:#0a0b1b;display:grid;place-items:center}
+.b2t-fr{position:absolute;left:50%;top:0;transform-origin:0 0;border:0;background:#fff;transition:opacity .45s}
+.b2t-view.busy .b2t-fr{opacity:0}
+.b2t-load{position:absolute;display:none;text-align:center;font:500 17px/1.4 var(--disp)}
+.b2t-view.busy .b2t-load{display:block}
+.b2t-load i{display:block;width:210px;height:5px;margin:16px auto 0;border-radius:9px;background:linear-gradient(90deg,transparent,#e9a8d6,transparent) 0 0/50% 100% no-repeat rgba(255,255,255,.12);animation:b2tl 1s linear infinite}
+@keyframes b2tl{from{background-position:-100% 0}to{background-position:200% 0}}
+.b2t :focus-visible{outline:2px solid #9fb0ff;outline-offset:2px}
+@media(max-width:820px){.b2t{padding:0}.b2t-box{border-radius:0;border:0;display:flex;flex-direction:column;overflow:auto}.b2t-top{position:sticky;top:0;z-index:3;background:#101129;padding:10px 12px}.b2t-top em{display:none}.b2t-dev button{padding:8px 10px}.b2t-side{display:contents}.b2t-side>*{margin:16px 14px 0;flex:none}.b2t-note{padding-bottom:26px;order:9}.b2t-view{flex:none;height:66vh;margin-top:18px;order:1}.b2t-ed{order:2}}
+.b2t-ed{display:flex;flex-direction:column;gap:18px}
+@media(min-width:1321px){.bw-stage{--zk:.95;padding-top:clamp(100px,8.5vw,170px)}}
+@media(max-width:1000px){.bw-right{padding-top:72px}}
+@media(min-width:1001px) and (max-width:1320px){.bw-stage{--zk:.7;padding-top:90px}.bw-chips button{font-size:13px;gap:9px}.bw-chips img{width:36%}}
+@media(max-width:820px){.b2t-shw{bottom:0;margin-bottom:0}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Poongundran Eswar","url":"https://poongundraneswar.github.io/PORTFOLIO/","image":"https://poongundraneswar.github.io/PORTFOLIO/og-image.jpg","jobTitle":"Senior Graphic & Visual Designer, Presentation Specialist","address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Presentation design","PowerPoint","Pitch decks","Infographics","Data storytelling","Brand identity","Marketing collateral","Design systems","AI workflows","AI design automation","Figma","Adobe Illustrator","Adobe Photoshop","Adobe InDesign"],"alumniOf":"Adithya Institute of Technology","sameAs":["https://www.linkedin.com/in/poongundran-eswar-14764411b/","https://www.behance.net/poonguneswar"]}</script>
 </head>
@@ -1482,7 +1631,7 @@ at(7300,done);
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><i></i>Eswar</a>
-  <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#studio">Process</a><a class="l" href="#gallery">Archive</a><a class="l" href="#experience">Experience</a>
+  <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#studio">Process</a><a class="l" href="#gallery">Archive</a><a class="l" href="#website-builder">AI tools</a><a class="l" href="#experience">Experience</a>
   <a class="btn pri" href="#contact">Let's talk</a>
 </header>
 <main id="top">
@@ -1798,6 +1947,137 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e,ob){e.f
 </script>
 
 
+
+<section class="bwsec" id="website-builder" style="--ac:#f0b26b">
+  <div class="bw-glow" aria-hidden="true"></div>
+  <div class="sec-top rv">
+    <div><div class="bw-cat"><i>✦</i>AI tools I build<span>Brief2web</span></div><h2 class="h">My AI tool builds a website <em class="s g">in under a minute.</em></h2></div>
+    <p>Brief2web is a tool I designed and built. Describe a business, and it creates a complete, responsive website automatically: layout, colours, typography, photos and copy.</p>
+  </div>
+  <ul class="bw-facts rv"><li><b>Under 1 min</b>brief to website</li><li><b>15</b>design styles</li><li><b>4 pages</b>desktop and mobile</li><li><b>1 click</b>for a full redesign</li></ul>
+  <div class="bw-stage x" id="bwStage">
+    <div class="bw-left">
+      <div class="bw-mic"><span class="bw-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg></span><span class="bw-wave" aria-hidden="true"><i style="--n:0;--a:0.25"></i><i style="--n:1;--a:0.65"></i><i style="--n:2;--a:1.05"></i><i style="--n:3;--a:0.35"></i><i style="--n:4;--a:0.75"></i><i style="--n:5;--a:1.15"></i><i style="--n:6;--a:0.45"></i><i style="--n:7;--a:0.85"></i><i style="--n:8;--a:1.25"></i><i style="--n:9;--a:0.55"></i><i style="--n:10;--a:0.95"></i><i style="--n:11;--a:0.25"></i><i style="--n:12;--a:0.65"></i><i style="--n:13;--a:1.05"></i><i style="--n:14;--a:0.35"></i><i style="--n:15;--a:0.75"></i><i style="--n:16;--a:1.15"></i><i style="--n:17;--a:0.45"></i><i style="--n:18;--a:0.85"></i><i style="--n:19;--a:1.25"></i><i style="--n:20;--a:0.55"></i><i style="--n:21;--a:0.95"></i><i style="--n:22;--a:0.25"></i><i style="--n:23;--a:0.65"></i><i style="--n:24;--a:1.05"></i><i style="--n:25;--a:0.35"></i></span></div>
+      <div class="bw-says"><p class="bw-say on"><span style="--n:0">We</span> <span style="--n:1">are</span> <span style="--n:2">a</span> <span style="--n:3">beach</span> <span style="--n:4">resort</span> <span style="--n:5">called</span> <span style="--n:6" class=k>Palm</span> <span style="--n:7" class=k>Court</span> <span style="--n:8">in</span> <span style="--n:9">Goa.</span> <span style="--n:10">We</span> <span style="--n:11">offer</span> <span style="--n:12">sea</span> <span style="--n:13">view</span> <span style="--n:14">rooms,</span> <span style="--n:15">boat</span> <span style="--n:16">trips</span> <span style="--n:17">and</span> <span style="--n:18">family</span> <span style="--n:19">holidays.</span> <span style="--n:20">Make</span> <span style="--n:21">it</span> <span style="--n:22" class=k>calm</span> <span style="--n:23" class=k>and</span> <span style="--n:24" class=k>premium.</span></p><p class="bw-say"><span style="--n:0">We</span> <span style="--n:1">are</span> <span style="--n:2">a</span> <span style="--n:3">salon</span> <span style="--n:4">called</span> <span style="--n:5" class=k>Fig</span> <span style="--n:6" class=k>and</span> <span style="--n:7" class=k>Comb</span> <span style="--n:8">in</span> <span style="--n:9">Madurai.</span> <span style="--n:10">We</span> <span style="--n:11">do</span> <span style="--n:12">bridal</span> <span style="--n:13">makeup,</span> <span style="--n:14">hair</span> <span style="--n:15">styling</span> <span style="--n:16">and</span> <span style="--n:17">facials.</span> <span style="--n:18">We</span> <span style="--n:19">want</span> <span style="--n:20">a</span> <span style="--n:21" class=k>soft,</span> <span style="--n:22" class=k>elegant</span> <span style="--n:23" class=k>look.</span></p><p class="bw-say"><span style="--n:0">We</span> <span style="--n:1">are</span> <span style="--n:2">a</span> <span style="--n:3">real</span> <span style="--n:4">estate</span> <span style="--n:5">company</span> <span style="--n:6">called</span> <span style="--n:7" class=k>Lakeside</span> <span style="--n:8" class=k>Homes</span> <span style="--n:9">in</span> <span style="--n:10">Kochi.</span> <span style="--n:11">We</span> <span style="--n:12">sell</span> <span style="--n:13">villas,</span> <span style="--n:14">apartments</span> <span style="--n:15">and</span> <span style="--n:16">plots.</span> <span style="--n:17">Make</span> <span style="--n:18">it</span> <span style="--n:19" class=k>premium</span> <span style="--n:20" class=k>and</span> <span style="--n:21" class=k>calm.</span></p><p class="bw-say"><span style="--n:0">We</span> <span style="--n:1">are</span> <span style="--n:2">a</span> <span style="--n:3">wedding</span> <span style="--n:4">photography</span> <span style="--n:5">studio</span> <span style="--n:6">called</span> <span style="--n:7" class=k>Moonlight</span> <span style="--n:8">in</span> <span style="--n:9">Coimbatore.</span> <span style="--n:10">We</span> <span style="--n:11">want</span> <span style="--n:12">a</span> <span style="--n:13" class=k>dark,</span> <span style="--n:14" class=k>elegant</span> <span style="--n:15" class=k>look</span> <span style="--n:16" class=k>with</span> <span style="--n:17" class=k>gold.</span></p><p class="bw-say"><span style="--n:0">We</span> <span style="--n:1">are</span> <span style="--n:2">an</span> <span style="--n:3">interior</span> <span style="--n:4">design</span> <span style="--n:5">studio</span> <span style="--n:6">called</span> <span style="--n:7" class=k>Plumbline</span> <span style="--n:8">in</span> <span style="--n:9">Bangalore.</span> <span style="--n:10">We</span> <span style="--n:11">design</span> <span style="--n:12">homes,</span> <span style="--n:13">offices</span> <span style="--n:14">and</span> <span style="--n:15">modular</span> <span style="--n:16">kitchens.</span> <span style="--n:17">Keep</span> <span style="--n:18">it</span> <span style="--n:19" class=k>clean</span> <span style="--n:20" class=k>and</span> <span style="--n:21" class=k>minimal.</span></p><p class="bw-say"><span style="--n:0">We</span> <span style="--n:1">run</span> <span style="--n:2">a</span> <span style="--n:3">coffee</span> <span style="--n:4">shop</span> <span style="--n:5">called</span> <span style="--n:6" class=k>Tamarind</span> <span style="--n:7" class=k>Lane</span> <span style="--n:8">in</span> <span style="--n:9">Chennai.</span> <span style="--n:10">We</span> <span style="--n:11">serve</span> <span style="--n:12">filter</span> <span style="--n:13">coffee,</span> <span style="--n:14">fresh</span> <span style="--n:15">bakes</span> <span style="--n:16">and</span> <span style="--n:17">all-day</span> <span style="--n:18">breakfast.</span> <span style="--n:19">Make</span> <span style="--n:20">it</span> <span style="--n:21" class=k>warm</span> <span style="--n:22" class=k>and</span> <span style="--n:23" class=k>cosy.</span></p></div>
+      <a class="bw-open" href="works/Brief2web/travel.html" target="_blank" rel="noopener"><span>Walk through the <b>resort</b> website</span><i>↗</i></a>
+      <button type="button" class="sc-try bw-try" data-b2t><i>▶</i>Try Brief2web <small>Test version</small></button>
+    </div>
+    <div class="bw-right">
+      <div class="bw-plane"><div class="bw-bar"><i></i><i></i><i></i></div><div class="bw-view"><div class="bw-site on" style="--base:#101820"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-travel.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:4.219%;top:45.930%;width:71.875%;height:21.744%;background-image:url(images/bw-travel.webp);background-size:139.130% auto;background-position:15.000% 14.560%;--z:190px;--n:1"></i><i style="left:4.531%;top:68.140%;width:48.047%;height:12.093%;background-image:url(images/bw-travel.webp);background-size:208.130% auto;background-position:8.722% 20.959%;--z:130px;--n:2"></i><i style="left:4.688%;top:82.558%;width:29.219%;height:6.744%;background-image:url(images/bw-travel.webp);background-size:342.246% auto;background-position:6.623% 24.982%;--z:85px;--n:3"></i><i style="left:0.000%;top:8.837%;width:100.000%;height:36.047%;background-image:url(images/bw-travel.webp);background-size:100.000% auto;background-position:0.000% 2.934%;--z:60px;--n:4"></i><i style="left:0.000%;top:94.884%;width:100.000%;height:5.116%;background-image:url(images/bw-travel.webp);background-size:100.000% auto;background-position:0.000% 28.571%;--z:40px;--n:5"></i><img src="images/bw-travel.webp" alt="Resort sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div><div class="bw-site" style="--base:#fdf1f2"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-salon.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:4.219%;top:25.581%;width:39.766%;height:27.442%;background-image:url(images/bw-salon.webp);background-size:251.473% auto;background-position:7.004% 8.258%;--z:190px;--n:1"></i><i style="left:4.531%;top:53.488%;width:39.141%;height:12.093%;background-image:url(images/bw-salon.webp);background-size:255.489% auto;background-position:7.445% 16.452%;--z:130px;--n:2"></i><i style="left:4.688%;top:67.907%;width:33.984%;height:6.744%;background-image:url(images/bw-salon.webp);background-size:294.253% auto;background-position:7.101% 20.549%;--z:85px;--n:3"></i><i style="left:49.219%;top:14.767%;width:45.781%;height:71.395%;background-image:url(images/bw-salon.webp);background-size:218.430% auto;background-position:90.778% 5.556%;--z:140px;--n:4"></i><i style="left:0.000%;top:92.209%;width:100.000%;height:7.209%;background-image:url(images/bw-salon.webp);background-size:100.000% auto;background-position:0.000% 27.942%;--z:40px;--n:5"></i><img src="images/bw-salon.webp" alt="Salon sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div><div class="bw-site" style="--base:#f6faf8"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-realestate.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:8.047%;top:36.744%;width:46.484%;height:14.884%;background-image:url(images/bw-realestate.webp);background-size:215.126% auto;background-position:15.036% 11.400%;--z:190px;--n:1"></i><i style="left:8.359%;top:52.093%;width:45.859%;height:8.488%;background-image:url(images/bw-realestate.webp);background-size:218.058% auto;background-position:15.440% 15.847%;--z:130px;--n:2"></i><i style="left:8.516%;top:63.023%;width:31.172%;height:6.744%;background-image:url(images/bw-realestate.webp);background-size:320.802% auto;background-position:12.372% 19.071%;--z:85px;--n:3"></i><i style="left:54.062%;top:12.442%;width:40.938%;height:68.488%;background-image:url(images/bw-realestate.webp);background-size:244.275% auto;background-position:91.534% 4.630%;--z:140px;--n:4"></i><i style="left:0.000%;top:80.930%;width:100.000%;height:7.209%;background-image:url(images/bw-realestate.webp);background-size:100.000% auto;background-position:0.000% 24.524%;--z:40px;--n:5"></i><img src="images/bw-realestate.webp" alt="Real estate sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div><div class="bw-site" style="--base:#1a0d0e"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-photo.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:15.625%;top:18.140%;width:68.750%;height:19.070%;background-image:url(images/bw-photo.webp);background-size:145.455% auto;background-position:50.000% 5.702%;--z:190px;--n:1"></i><i style="left:25.547%;top:37.558%;width:48.984%;height:8.488%;background-image:url(images/bw-photo.webp);background-size:204.147% auto;background-position:50.077% 11.426%;--z:130px;--n:2"></i><i style="left:34.766%;top:48.488%;width:30.469%;height:6.744%;background-image:url(images/bw-photo.webp);background-size:328.205% auto;background-position:50.000% 14.673%;--z:85px;--n:3"></i><i style="left:5.000%;top:62.209%;width:90.000%;height:37.791%;background-image:url(images/bw-photo.webp);background-size:111.111% auto;background-position:50.000% 20.777%;--z:140px;--n:4"></i><img src="images/bw-photo.webp" alt="Photographer sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div><div class="bw-site" style="--base:#fffdfa"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-interior.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:4.219%;top:24.186%;width:44.062%;height:16.628%;background-image:url(images/bw-interior.webp);background-size:226.950% auto;background-position:7.542% 7.544%;--z:190px;--n:1"></i><i style="left:4.531%;top:41.279%;width:43.438%;height:12.093%;background-image:url(images/bw-interior.webp);background-size:230.216% auto;background-position:8.011% 12.697%;--z:130px;--n:2"></i><i style="left:4.688%;top:55.698%;width:30.703%;height:6.744%;background-image:url(images/bw-interior.webp);background-size:325.700% auto;background-position:6.764% 16.854%;--z:85px;--n:3"></i><i style="left:52.500%;top:15.349%;width:42.500%;height:56.512%;background-image:url(images/bw-interior.webp);background-size:235.294% auto;background-position:91.304% 5.468%;--z:140px;--n:4"></i><i style="left:0.000%;top:78.488%;width:100.000%;height:7.209%;background-image:url(images/bw-interior.webp);background-size:100.000% auto;background-position:0.000% 23.784%;--z:40px;--n:5"></i><img src="images/bw-interior.webp" alt="Interior studio sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div><div class="bw-site" style="--base:#15191c"><i style="left:0.000%;top:0.000%;width:100.000%;height:8.837%;background-image:url(images/bw-cafe.webp);background-size:100.000% auto;background-position:0.000% 0.000%;--z:250px;--n:0"></i><i style="left:4.219%;top:11.279%;width:91.562%;height:15.000%;background-image:url(images/bw-cafe.webp);background-size:109.215% auto;background-position:50.000% 3.501%;--z:190px;--n:1"></i><i style="left:65.547%;top:27.442%;width:29.922%;height:16.395%;background-image:url(images/bw-cafe.webp);background-size:334.204% auto;background-position:93.534% 8.554%;--z:130px;--n:2"></i><i style="left:65.703%;top:74.186%;width:17.969%;height:13.953%;background-image:url(images/bw-cafe.webp);background-size:556.522% auto;background-position:80.095% 22.950%;--z:85px;--n:3"></i><i style="left:5.000%;top:28.140%;width:57.969%;height:59.535%;background-image:url(images/bw-cafe.webp);background-size:172.507% auto;background-position:11.896% 10.134%;--z:140px;--n:4"></i><i style="left:0.000%;top:94.186%;width:100.000%;height:5.814%;background-image:url(images/bw-cafe.webp);background-size:100.000% auto;background-position:0.000% 28.421%;--z:40px;--n:5"></i><img src="images/bw-cafe.webp" alt="Café sample website made with Brief2web" width="1280" height="2900" loading="lazy"></div></div></div>
+      <div class="bw-phone" aria-hidden="true"><img src="images/bw-travel-m.webp" alt="" width="390" height="844" loading="lazy" class=on><img src="images/bw-salon-m.webp" alt="" width="390" height="844" loading="lazy"><img src="images/bw-realestate-m.webp" alt="" width="390" height="844" loading="lazy"><img src="images/bw-photo-m.webp" alt="" width="390" height="844" loading="lazy"><img src="images/bw-interior-m.webp" alt="" width="390" height="844" loading="lazy"><img src="images/bw-cafe-m.webp" alt="" width="390" height="844" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="bw-chips rv" role="group" aria-label="Sample businesses"><button type="button" class=on aria-pressed="true" data-c="#f0b26b" data-h="works/Brief2web/travel.html" data-t="resort"><img src="images/bw-travel-s.webp" alt="" width="320" height="200" loading="lazy"><b>Resort</b></button><button type="button" aria-pressed="false" data-c="#f08bab" data-h="works/Brief2web/salon.html" data-t="salon"><img src="images/bw-salon-s.webp" alt="" width="320" height="200" loading="lazy"><b>Salon</b></button><button type="button" aria-pressed="false" data-c="#7fd0a4" data-h="works/Brief2web/realestate.html" data-t="real estate"><img src="images/bw-realestate-s.webp" alt="" width="320" height="200" loading="lazy"><b>Real estate</b></button><button type="button" aria-pressed="false" data-c="#ff8f6b" data-h="works/Brief2web/photo.html" data-t="photographer"><img src="images/bw-photo-s.webp" alt="" width="320" height="200" loading="lazy"><b>Photographer</b></button><button type="button" aria-pressed="false" data-c="#f0a27a" data-h="works/Brief2web/interior.html" data-t="interior studio"><img src="images/bw-interior-s.webp" alt="" width="320" height="200" loading="lazy"><b>Interior studio</b></button><button type="button" aria-pressed="false" data-c="#f3b04a" data-h="works/Brief2web/cafe.html" data-t="café"><img src="images/bw-cafe-s.webp" alt="" width="320" height="200" loading="lazy"><b>Café</b></button></div>
+  <div class="bw-in rv"><img src="images/bw-icon.svg" alt="" width="44" height="44"><h3>Inside the product</h3><span>Real screens from Brief2web. Sample businesses shown.</span></div>
+  <div class="bw-ps rv"><article class="bw-p on" tabindex="0" style="--c:#9fb0ff"><img src="images/bw-ui-1.webp" alt="Brief2web start screen with a client brief" width="1600" height="1000" loading="lazy"><span class="bw-pc"><b>Speak the brief</b></span><div class="bw-po"><h3>Speak the brief</h3><p>Speak it or type it. Brief2web finds the business name, services, city and mood, then writes the first draft.</p></div></article><article class="bw-p" tabindex="0" style="--c:#e9a8d6"><img src="images/bw-ui-2.webp" alt="Brief2web design style gallery beside a live preview" width="1600" height="1000" loading="lazy"><span class="bw-pc"><b>Choose the look</b></span><div class="bw-po"><h3>Choose the look</h3><p>15 design styles, each with its own layouts, colour palettes and font pairings.</p></div></article><article class="bw-p" tabindex="0" style="--c:#ffcfa3"><img src="images/bw-ui-3.webp" alt="Brief2web section list with redesign buttons" width="1600" height="1000" loading="lazy"><span class="bw-pc"><b>Shape every section</b></span><div class="bw-po"><h3>Shape every section</h3><p>Edit words on the page, swap photos, resize type, and move or redesign any section.</p></div></article><article class="bw-p" tabindex="0" style="--c:#8fe3d6"><img src="images/bw-ui-4.webp" alt="Brief2web new look offered for the whole website" width="1600" height="1000" loading="lazy"><span class="bw-pc"><b>Refresh a website</b></span><div class="bw-po"><h3>Refresh a website</h3><p>One click gives every page a new look. Paste an existing address and its words, pictures and brand carry over.</p></div></article></div>
+</section>
+<script>
+/* Brief2web scene: a brief is spoken, its website lifts apart into layers, lands, then scrolls. Plays only while in view; choosing a business holds on it. */
+(function(){
+  var St=document.getElementById('bwStage');if(!St)return;var Sec=St.closest('section');
+  var A=function(s){return [].slice.call(Sec.querySelectorAll(s))};
+  var sites=A('.bw-site'),says=A('.bw-say'),ph=A('.bw-phone img'),ch=A('.bw-chips button'),link=Sec.querySelector('.bw-open'),word=link.querySelector('b');
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches,at=0,held=false,seen=false,started=false,T=[];
+  function on(l,n){l.forEach(function(e,i){e.classList.toggle('on',i===n)})}
+  function pick(n){at=n;on(sites,n);on(says,n);on(ph,n);on(ch,n);ch.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});Sec.style.setProperty('--ac',ch[n].getAttribute('data-c'));link.href=ch[n].getAttribute('data-h');word.textContent=ch[n].getAttribute('data-t')}
+  function later(f,ms){T.push(setTimeout(f,ms))}
+  function play(n){T.forEach(clearTimeout);T=[];
+    if(RM){pick(n);St.className='bw-stage fin';return}
+    St.className='bw-stage x';
+    later(function(){pick(n);void St.offsetWidth;
+      var pic=sites[n].querySelector('img'),go=function(){
+        St.className='bw-stage x say';
+        later(function(){St.className='bw-stage fin'},3300);
+        later(function(){St.className='bw-stage fin pan'},5600);
+        later(function(){if(!held)next()},12900)};
+      pic.loading='eager';if(pic.complete)go();else{var once=false,f=function(){if(!once){once=true;go()}};pic.addEventListener('load',f);pic.addEventListener('error',f)}
+    },started?650:60);started=true}
+  function next(){if(seen&&!document.hidden)play((at+1)%sites.length);else later(next,700)}
+  ch.forEach(function(b,i){b.addEventListener('click',function(){held=true;play(i);if(innerWidth<1001)St.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!started)play(0)},{threshold:.25}).observe(St);else{pick(0);St.className='bw-stage fin'}
+  var ps=A('.bw-p');ps.forEach(function(p,i){var f=function(){on(ps,i)};p.addEventListener('click',f);p.addEventListener('focus',f);p.addEventListener('mouseenter',function(){if(innerWidth>1000)f()})});
+})();
+</script>
+<div class="b2t" id="b2t" role="dialog" aria-modal="true" aria-label="Brief2web test version">
+ <div class="b2t-box">
+  <div class="b2t-top"><img src="images/bw-icon.svg" alt=""><b>Brief2web</b><em>Test version</em><div class="b2t-dev" role="group" aria-label="Preview size"><button type="button" class="on" data-d="1280">Desktop</button><button type="button" data-d="390">Phone</button></div><button type="button" class="b2t-x" aria-label="Close">×</button></div>
+  <div class="b2t-side">
+   <div><label for="b2tq">Describe the business</label><textarea id="b2tq" maxlength="400"></textarea><div class="b2t-ex" id="b2tk" role="group" aria-label="Type of business"></div></div>
+   <button type="button" class="b2t-go">Build the website</button>
+   <p class="b2t-msg" aria-live="polite"></p>
+   <div class="b2t-ed">
+    <div class="b2t-r2"><label>Name<input data-f="name" maxlength="32"></label><label>City<input data-f="place" maxlength="26"></label></div>
+    <label>Headline<input data-f="headline" maxlength="80"></label>
+    <div><span class="b2t-l">Design style</span><div class="b2t-st"></div></div>
+    <div><span class="b2t-l">Colours</span><div class="b2t-co"></div></div>
+    <div class="b2t-shw"><button type="button" class="b2t-sh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 2l.9 2.6 2.6.9-2.6.9L19 9l-.9-2.6-2.6-.9 2.6-.9z"/></svg>Show me another look</button></div>
+   </div>
+   <p class="b2t-note">This test version has 6 business types and 6 design styles. The full Brief2web adds voice briefs, redesigns from a website address, 15 styles, section editing and downloads.</p>
+  </div>
+  <div class="b2t-view"><iframe class="b2t-fr" title="Website preview" sandbox="allow-scripts allow-same-origin"></iframe><div class="b2t-load">Building the website<i></i></div></div>
+ </div>
+</div>
+<script>
+/* Brief2web test version. It fills ready-made Brief2web pages with the visitor's words, all in the browser. Nothing typed here is sent anywhere. */
+(function(){
+ var M=document.getElementById('b2t');if(!M)return;document.body.appendChild(M);
+ var $=function(s){return M.querySelector(s)},$$=function(s){return [].slice.call(M.querySelectorAll(s))};
+ var K={travel:['Resort','cinema',0,'We are a beach resort called Palm Court in Goa. We offer sea view rooms, boat trips and family holidays. Make it calm and premium.',/resort|hotel|villa stay|homestay|travel|tour|trip|holiday|beach|stay\b/i],
+  cafe:['Café','broadsheet',1,'We run a coffee shop called Tamarind Lane in Chennai. We serve filter coffee, fresh bakes and all-day breakfast. Make it warm and cosy.',/caf[eé]|coffee|restaurant|bakery|food|kitchen(?!s)|tea\b|dining|biryani|sweets/i],
+  salon:['Salon','tableau',1,'We are a salon called Fig and Comb in Madurai. We do bridal makeup, hair styling and facials. We want a soft, elegant look.',/salon|spa\b|makeup|hair|beauty|parlou?r|nail|facial|bridal/i],
+  realestate:['Real estate','ledger',1,'We are a real estate company called Lakeside Homes in Kochi. We sell villas, apartments and plots. Make it premium and calm.',/real estate|property|properties|villas|apartment|plots|builder|flats|realt/i],
+  photo:['Photographer','afterhours',1,'We are a photography studio called Moonlight in Coimbatore. We shoot weddings, portraits and family sessions. Make it dark and elegant.',/photo|film|videograph|camera|shoots?\b/i],
+  interior:['Interior studio','signature',1,'We are an interior design studio called Plumbline in Bangalore. We design homes, offices and modular kitchens. Keep it clean and minimal.',/interior|architect|furniture|modular|decor|renovat/i]};
+ var SN={cinema:'Cinema',tableau:'Tableau',ledger:'Ledger',afterhours:'Afterhours',signature:'Signature',broadsheet:'Broadsheet'};
+ var MOOD=[['afterhours',/\bdark|night|glow|modern/i],['tableau',/soft|elegant|gentle|cosy|cozy|feminine/i],['signature',/clean|minimal|simple|fresh|bright/i],['cinema',/premium|luxur|cinematic|calm/i],['ledger',/trust|professional|corporate|serious/i],['broadsheet',/classic|editorial|magazine|traditional|vintage/i]];
+ var HUE={red:0,maroon:345,orange:25,gold:42,yellow:48,green:145,teal:175,blue:220,navy:220,purple:275,violet:270,pink:340};
+ var fr=$('.b2t-fr'),view=$('.b2t-view'),kind='travel',st={},w=1280,last=null,busy=0;
+ var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+ var cap=function(t){return t.charAt(0).toUpperCase()+t.slice(1)};
+ function load(k,f,bad){if(window.B2T&&B2T[k])return f();var s=document.createElement('script');s.src='works/Brief2web/try/'+k+'.js';s.onload=f;s.onerror=bad;document.head.appendChild(s)}
+ function va(css,n){var m=css.match(new RegExp('--'+n+':\\s*([^;}]+)'));return m?m[1].trim():'#888'}
+ function hue(h){var r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255,x=Math.max(r,g,b),d=x-Math.min(r,g,b);if(!d)return -1;var u=x===r?(g-b)/d:x===g?2+(b-r)/d:4+(r-g)/d;return (u*60+360)%360}
+ function read(q){var o={},m;
+  m=q.match(/\b(?:called|named|name is)\s+([^.,;!?\n]+?)(?=\s+(?:in|at|from|and we|for|that|which|based)\b|[.,;!?\n]|$)/i);if(m)o.name=m[1].trim().split(/\s+/).slice(0,5).map(cap).join(' ');
+  m=q.match(/\b(?:in|at|from|based in)\s+([A-Z][\w']+(?:\s+[A-Z][\w']+)?)/);if(m)o.place=m[1];
+  m=q.match(/\bwe\s+(?:also\s+)?(?:offer|do|serve|sell|design|provide|shoot|make|have|build)\s+([^.!?\n]+)/i);
+  if(m){var l=m[1].split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map(function(x){return x.trim()}).filter(function(x){return x&&x.length<34});if(l.length>1)o.services=l.slice(0,3).map(cap)}
+  return o}
+ function pages(k,text,forced){var D=B2T[k],F=D.F,o=text===K[k][3]?{}:read(text);
+  st={style:K[k][1],pal:K[k][2],name:o.name||F.name,place:o.place||F.place,services:F.services.map(function(x,i){return (o.services||[])[i]||x})};
+  if(o.services&&o.services.length===2)st.services[2]=F.services.filter(function(x){return o.services.indexOf(x)<0})[0]||F.services[2];
+  st.headline=F.headline.replace('{place}',st.place);st.auto=true;
+  if(text!==K[k][3]){for(var i=0;i<MOOD.length;i++)if(MOOD[i][1].test(text)){st.style=MOOD[i][0];if(st.style!==K[k][1])st.pal=0;break}
+   var c=(text.match(/\b(red|maroon|orange|gold|yellow|green|teal|blue|navy|purple|violet|pink)\b/i)||[])[1];if(c){var h=HUE[c.toLowerCase()],best=999;D.S[st.style].p.forEach(function(p,i){var g=hue(va(p[1],'accent')),d=g<0?999:Math.min(Math.abs(g-h),360-Math.abs(g-h));if(d<best){best=d;st.pal=i}})}}
+  return o}
+ var GUARD='<script>addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var h=a.getAttribute("href")||"",i=h.indexOf("#"),t=i>=0&&h.slice(i+1);if(t){var x=document.getElementById(t);if(x)x.scrollIntoView({behavior:"smooth"})}else if(i===0)scrollTo({top:0,behavior:"smooth"})},true);addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation()},true)<\/script>';
+ function draw(){var D=B2T[kind].S[st.style],p=D.p[st.pal],sv=st.services,low=sv.map(function(x){return x.toLowerCase()});
+  var V={'@@R@@':p[1],'@@B@@':p[2],Zznamezz:esc(st.name||'Your business'),Zzplacezz:esc(st.place||'your city'),Zzheadzz:esc(st.headline||'Your headline'),Zzofferzz:esc(low[0]+', '+low[1]+' and '+low[2]),Zzsvc0zz:esc(sv[0]),Zzsvc1zz:esc(sv[1]),Zzsvc2zz:esc(sv[2])};
+  fr.srcdoc=D.h.replace(/@@[RB]@@|Zz(?:name|place|head|offer|svc\d)zz/g,function(m){return V[m]}).replace(/<head>/i,function(m){return m+GUARD});ui();size()}
+ function ui(){$$('[data-f]').forEach(function(e){if(e!==document.activeElement)e.value=st[e.getAttribute('data-f')]});
+  $('.b2t-st').innerHTML=Object.keys(SN).map(function(k){return '<button type="button" data-s="'+k+'" class="'+(k===st.style?'on':'')+'" aria-pressed="'+(k===st.style)+'">'+SN[k]+'</button>'}).join('');
+  $('.b2t-co').innerHTML=B2T[kind].S[st.style].p.map(function(p,i){return '<button type="button" data-p="'+i+'" class="'+(i===st.pal?'on':'')+'" aria-pressed="'+(i===st.pal)+'" aria-label="'+p[0]+'" title="'+p[0]+'">'+['bg','ink','accent'].map(function(n){return '<i style="background:'+va(p[1],n)+'"></i>'}).join('')+'</button>'}).join('')}
+ function size(){var W=view.clientWidth,H=view.clientHeight;if(!W||!H)return;var s=w>900?W/w:Math.min(1,(W-24)/w,(H-40)/760),h=w>900?H/s:Math.min(844,(H-32)/s);fr.style.width=w+'px';fr.style.height=h+'px';fr.style.transform='translateX('+(-w*s/2)+'px) translateY('+(w>900?0:Math.max(0,(H-h*s)/2))+'px) scale('+s+')';fr.style.borderRadius=w>900?'0':'28px'}
+ function kinds(){$('#b2tk').innerHTML=Object.keys(K).map(function(k){return '<button type="button" data-k="'+k+'" class="'+(k===kind?'on':'')+'" aria-pressed="'+(k===kind)+'">'+K[k][0]+'</button>'}).join('')}
+ function build(k){var text=$('#b2tq').value.trim(),n=++busy,msg=$('.b2t-msg'),hit=true;
+  if(!k){k=Object.keys(K).filter(function(x){return K[x][4].test(text)});var pos=function(x){return text.search(K[x][4])};k.sort(function(a,b){return pos(a)-pos(b)});hit=!!k.length;k=k[0]||kind}
+  kind=k;kinds();msg.textContent=hit?'':'This test version covers six kinds of business. Yours is shown with the '+K[k][0].toLowerCase()+' photos; choose another type above if it fits better.';view.classList.add('busy');
+  load(k,function(){setTimeout(function(){if(n!==busy)return;pages(k,text);draw();var d=false,ok=function(){if(!d&&n===busy){d=true;view.classList.remove('busy')}};fr.onload=ok;setTimeout(ok,2500)},700)},function(){if(n===busy){view.classList.remove('busy');msg.textContent='The sample could not load. Please check the connection and press Build the website again.'}})}
+ function open(k){last=document.activeElement;M.classList.add('open');document.documentElement.style.overflow='hidden';kind=k||'travel';$('#b2tq').value=K[kind][3];build(kind);$('.b2t-x').focus()}
+ function close(){M.classList.remove('open');document.documentElement.style.overflow='';fr.srcdoc='';if(last)last.focus()}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-b2t]');if(b){var h=document.querySelector('.bw-open'),m=h&&h.getAttribute('href').match(/(\w+)\.html/);open(m&&K[m[1]]?m[1]:'')}});
+ $('.b2t-x').onclick=close;M.addEventListener('click',function(e){if(e.target===M)close()});
+ document.addEventListener('keydown',function(e){if(!M.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=$$('button,textarea,input').filter(function(x){return x.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ $('.b2t-go').onclick=function(){build()};
+ $('#b2tk').onclick=function(e){var k=e.target.getAttribute('data-k');if(!k)return;var q=$('#b2tq'),own=!Object.keys(K).some(function(x){return K[x][3]===q.value.trim()});if(!own||!q.value.trim())q.value=K[k][3];build(k)};
+ $('.b2t-st').onclick=function(e){var s=e.target.getAttribute('data-s');if(s){st.style=s;st.pal=0;draw()}};
+ $('.b2t-co').onclick=function(e){var b=e.target.closest('[data-p]');if(b){st.pal=+b.getAttribute('data-p');draw()}};
+ $('.b2t-sh').onclick=function(){var l=Object.keys(SN);st.style=l[(l.indexOf(st.style)+1)%l.length];st.pal=Math.floor(Math.random()*4);draw()};
+ var tm;$$('[data-f]').forEach(function(e){e.addEventListener('input',function(){st[e.getAttribute('data-f')]=e.value;clearTimeout(tm);tm=setTimeout(draw,350)})});
+ $$('.b2t-dev button').forEach(function(b){b.onclick=function(){w=+b.getAttribute('data-d');$$('.b2t-dev button').forEach(function(x){x.classList.toggle('on',x===b)});size()}});
+ addEventListener('resize',function(){if(M.classList.contains('open'))size()});
+})();
+</script>
 
 <section class="process" id="process">
   <div class="sec-top rv" style="margin-bottom:0"><div><div class="lbl">How I work</div><h2 class="h">Design thinking, <em class="s g">then pixels.</em></h2></div><p>A proven four-step design process, from strategy and storyline to the final polished file.</p></div>
