@@ -614,7 +614,7 @@ section{position:relative}
 @keyframes ringspin{to{transform:translateX(-50%) rotate(360deg)}}
 .a3-chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:rgba(14,14,38,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--disp);font-weight:600;font-size:14.5px;white-space:nowrap;box-shadow:0 14px 40px -12px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
 .a3-chip i{width:8px;height:8px;border-radius:50%}
-.a3-chip.c1{left:0;top:40%}.a3-chip.c2{right:0;top:56%;animation-delay:-2s}.a3-chip.c3{left:4%;bottom:16%;animation-delay:-4s}
+.a3-chip.c1{left:0;top:36%}.a3-chip.c2{right:0;top:49%;animation-delay:-2s}.a3-chip.c3{left:0;top:62%;animation-delay:-4s}.a3-chip.c4{right:0;top:75%;animation-delay:-3s}
 @keyframes bob{50%{transform:translateY(-10px)}}
 
 /* ===== v6 decks ===== */
@@ -727,7 +727,7 @@ section{position:relative}
   .a3-svc ol{grid-template-columns:1fr}
   .a3-stats{gap:20px}
   .a3-chip{font-size:12.5px;padding:9px 14px}
-  .a3-chip.c1{top:30%}
+  .a3-chip.c1{top:36%}
   .ps-n{font-size:96px}
   .ps-txt{min-height:0;padding-top:120px}
   .ps-art{min-height:220px;padding:24px}
@@ -1088,7 +1088,8 @@ h1{font-size:clamp(42px,6.2vw,104px)}
 .sec-top p,.st-head p{flex:none;width:42ch;max-width:42ch;font-size:16px;line-height:1.6;margin:0 0 .4em}
 }
 
-@media(min-width:1001px){.xa{height:600px}}
+.xp-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 45%,transparent);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}.xp-link:hover,.xp-link:focus-visible{color:var(--c);text-decoration-color:currentColor}
+@media(min-width:1001px){.xa{height:820px}}@media(min-width:1180px){.xa{height:720px}}@media(min-width:1400px){.xa{height:640px}}
 
 @media(min-width:1001px){.xp-open{max-width:none;right:40px}}
 /* ===== v43: Storyboard to screen (Snappy) ===== */
@@ -1531,6 +1532,56 @@ h1{font-size:clamp(42px,6.2vw,104px)}
 @media(max-width:820px){.b2t-shw{bottom:0;margin-bottom:0}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Poongundran Eswar","url":"https://poongundraneswar.in/","image":"https://poongundraneswar.in/og-image.jpg","jobTitle":"Senior Graphic & Visual Designer, Presentation Specialist","address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Presentation design","PowerPoint","Pitch decks","Infographics","Data storytelling","Brand identity","Marketing collateral","Design systems","AI workflows","AI design automation","Figma","Adobe Illustrator","Adobe Photoshop","Adobe InDesign"],"alumniOf":"Adithya Institute of Technology","sameAs":["https://www.linkedin.com/in/poongundran-eswar-14764411b/","https://www.behance.net/poonguneswar"]}</script>
+<style>
+/* pitchperfectz product showcase */
+.ppz{--c:#ff8a5c;--gut:clamp(10px,1.8vw,28px);position:relative;margin:0 var(--gut) clamp(50px,6vw,100px);padding:clamp(56px,6vw,92px) calc(var(--pad) - var(--gut)) clamp(44px,4.6vw,72px);border-radius:clamp(26px,3vw,44px);border:1px solid rgba(255,138,92,.28);background:radial-gradient(90% 40% at 50% 0%,rgba(255,110,64,.16),transparent 70%),linear-gradient(180deg,#1d1622,#15121f);box-shadow:0 60px 120px -60px rgba(0,0,0,.9)}
+.ppz .sec-top{position:relative}
+.ppz-stage{position:relative}
+.ppz-stage::before{content:"";position:absolute;inset:-8% 4% 20%;background:radial-gradient(closest-side,rgba(255,110,64,.28),rgba(159,176,255,.12) 60%,transparent);pointer-events:none}
+.ppz-win{position:relative;display:block;max-width:1120px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#14142b;box-shadow:0 50px 110px -40px rgba(0,0,0,.9);text-decoration:none;color:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.ppz-win:hover,.ppz-win:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 65%,transparent)}
+.ppz-bar{display:flex;align-items:center;gap:7px;padding:13px 18px;font-size:13px}
+.ppz-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}
+.ppz-bar b{margin-left:10px;font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--ink-2)}
+.ppz-bar em{margin-left:auto;font-style:normal;font-weight:600;color:var(--c)}
+.ppz img{display:block;width:100%;height:auto}
+.ppz-facts{position:relative;list-style:none;max-width:1120px;margin:34px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ppz-facts li{color:var(--ink-2);font-size:14.5px;line-height:1.45;padding-left:18px;border-left:1px solid var(--line)}
+.ppz-facts b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(28px,2.8vw,42px);letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:4px}
+.ppz-h{margin:clamp(56px,6vw,88px) 0 24px;font-family:var(--disp);font-weight:600;font-size:clamp(21px,2vw,28px);letter-spacing:-.02em;line-height:1.25}
+.ppz-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ppz-steps article{position:relative;padding:14px 14px 24px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.ppz-shot{border-radius:14px;overflow:hidden;margin-bottom:20px}
+.ppz-steps span{position:absolute;right:24px;bottom:auto;margin-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--c)}
+.ppz-steps h4{margin:0 48px 8px 10px;font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.02em}
+.ppz-steps p{margin:0 10px;color:var(--ink-2);font-size:15px;line-height:1.6}
+.ppz-decks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ppz-decks figure{margin:0}
+.ppz-decks img{border-radius:16px;border:1px solid var(--line);background:#14142b}
+.ppz-decks figcaption{display:flex;flex-direction:column;gap:2px;margin:12px 4px 0;font-weight:600;font-size:15px}
+.ppz-decks figcaption span{font-weight:400;font-size:13.5px;color:var(--ink-2)}
+.ppz-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ppz-cta small{margin-left:auto;font-size:13px;color:var(--ink-2)}
+@media(max-width:900px){.ppz-steps{grid-template-columns:1fr}.ppz-decks,.ppz-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ppz-cta small{margin-left:0;width:100%}}
+@media(max-width:600px){.ppz-win{border-radius:14px}.ppz-bar{padding:10px 12px}.ppz-bar em{font-size:12px}.ppz-decks{gap:14px}}
+@media(max-width:600px){.ppz{padding-left:18px;padding-right:18px}.ppz-steps article{padding:10px 10px 20px}}
+/* numbered product tags */
+.lbl.pl{flex-wrap:wrap}
+.lbl.pl::before{display:none}
+.lbl.pl b{padding:6px 12px;border-radius:999px;background:var(--grad);color:#0b0a1e;font-weight:600;letter-spacing:.12em}
+/* title above the three products */
+.ppz-intro{padding:clamp(100px,9vw,140px) var(--pad) clamp(30px,3.2vw,48px);text-align:center}
+.ppz-intro .h{margin:0 auto}
+.ppz-intro{scroll-margin-top:24px}.ppz-intro .h em{white-space:nowrap}
+/* Product 02 heading: two lines, paragraph stays on the right */
+@media(min-width:1000px){#tools>.sec-top{flex-wrap:nowrap}#tools>.sec-top>p{flex:0 0 auto}#tools>.sec-top .h em{display:block}}
+.ppz-role{margin-top:16px;font-family:var(--disp);font-weight:500;font-size:clamp(20px,2vw,28px);line-height:1.2;color:var(--ink)}
+@media(max-width:600px){.ppz .lbl.pl>span{letter-spacing:.04em;font-size:11px}}
+/* calmer heading sizes across the AI products */
+.ppz-intro h2.h{font-size:clamp(31px,4.45vw,66px)!important}
+.ppz .sec-top h2.h,#tools>.sec-top h2.h,#website-builder .sec-top h2.h{font-size:clamp(29px,3.95vw,58px)!important}
+.ppz-role{margin-top:12px;font-size:clamp(17px,1.55vw,22px)}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -1631,7 +1682,7 @@ at(7300,done);
 
 <header class="nav" id="nav">
   <a class="brand" href="#top"><i></i>Eswar</a>
-  <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#studio">Process</a><a class="l" href="#gallery">Archive</a><a class="l" href="#website-builder">AI tools</a><a class="l" href="#experience">Experience</a>
+  <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#studio">Process</a><a class="l" href="#gallery">Archive</a><a class="l" href="#ai-products">AI products</a><a class="l" href="#experience">Experience</a>
   <a class="btn pri" href="#contact">Let's talk</a>
 </header>
 <main id="top">
@@ -1640,9 +1691,9 @@ at(7300,done);
   <div class="tw" id="tw"><div class="tw-wall" id="twall"></div></div>
   <div class="hero-shade"></div>
   <div class="hero-in">
-    <span class="pill"><b>Open to work</b><span>Graphic designer · Visual designer · Presentation specialist</span></span>
+    <span class="pill"><b>Open to work</b><span>Graphic designer · Visual designer · Presentation specialist · Product designer</span></span>
     <h1>Poongundran<em class="s g">Eswar</em></h1>
-    <p class="sub">I design enterprise pitch decks, infographics and brand systems that make complex ideas clear, memorable and persuasive. Every slide on this wall is my own work.</p>
+    <p class="sub">I design enterprise pitch decks, infographics and brand systems that make complex ideas clear, memorable and persuasive. I'm also the product designer behind <b><a class="xp-link" style="--c:#8fe3d6" href="https://pitchperfectz.com/" target="_blank" rel="noopener" aria-label="Visit pitchperfectz.com (opens in a new tab)">pitchperfectz</a></b>, an AI-powered presentation platform. Every slide on this wall is my own work.</p>
     <div class="cta">
       <a class="btn pri" href="#work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       <a class="btn gh" href="Poongundran-Eswar-CV.pdf" download>Download CV</a>
@@ -1658,7 +1709,7 @@ at(7300,done);
 <section class="about3" id="about">
   <div class="a3-copy">
     <div class="rv"><div class="lbl">About me</div><h2 class="h">Design that turns ideas <em class="s g">into impact.</em></h2></div>
-    <p class="a3-bio rv d1">I'm a designer with <b>eight years</b> of experience transforming complex business content into compelling presentations, infographics and brand systems. Today I work as a <b>Senior Graphic &amp; Visual Designer and Presentation Specialist</b>, leading enterprise pitch decks, marketing collateral and scalable PowerPoint template systems. I use <b>AI workflows</b> every day to automate repetitive production work, so more of my time goes into creative thinking and quality.</p>
+    <p class="a3-bio rv d1">I'm a designer with <b>eight years</b> of experience transforming complex business content into compelling presentations, infographics and brand systems. Today I work as a <b>Senior Graphic &amp; Visual Designer and Presentation Specialist</b>, leading enterprise pitch decks, marketing collateral and scalable PowerPoint template systems. I'm also a <b>Product Designer</b>, creating <a class="xp-link" style="--c:#8fe3d6" href="https://pitchperfectz.com/" target="_blank" rel="noopener" aria-label="Visit pitchperfectz.com (opens in a new tab)">pitchperfectz</a>, an independent AI-powered presentation platform that turns ideas into professional, visually compelling presentations. I use <b>AI workflows</b> every day to automate repetitive production work, so more of my time goes into creative thinking and quality.</p>
     <div class="a3-stats rv d1"><div><b>8+</b><span>Years designing</span></div><div><b>17</b><span>Client decks here</span></div><div><b>165</b><span>Slides in this portfolio</span></div></div>
     <div class="a3-svc rv d2"><span class="ab-k">What I do</span><ol><li>Presentation design</li><li>Data storytelling</li><li>Templates &amp; systems</li><li>Brand &amp; illustration</li><li>Social media creatives</li><li>Marketing collaterals</li></ol></div>
     <div class="a3-city rv d3"><span class="ab-k">Open to work in</span><div class="pills"><span>Bangalore</span><span>Chennai</span><span>Hyderabad</span><span>Coimbatore</span></div><div class="avail2"><i></i>Immediate joiner</div></div>
@@ -1669,6 +1720,7 @@ at(7300,done);
     <span class="a3-chip c1"><i style="background:#9fb0ff"></i>Graphic designer</span>
     <span class="a3-chip c2"><i style="background:#e9a8d6"></i>Visual designer</span>
     <span class="a3-chip c3"><i style="background:#ffcfa3"></i>Presentation specialist</span>
+    <span class="a3-chip c4"><i style="background:#8fe3d6"></i>Product designer</span>
   </div>
 </section>
 
@@ -1740,9 +1792,40 @@ at(7300,done);
   </div>
   <div class="fm-lb" id="fmLb" role="dialog" aria-modal="true" aria-label="Storyboard frame"><button type="button" aria-label="Close">×</button><img alt=""></div>
 </section>
+<div class="ppz-intro rv" id="ai-products">
+  <h2 class="h">AI products <em class="s g">that I built.</em></h2>
+</div>
+<section class="ppz" id="pitchperfectz">
+  <div class="sec-top rv">
+    <div><div class="lbl pl"><b>Product 01</b><span>AI presentation platform · built by me</span></div><h2 class="h">My product, <em class="s g">pitchperfectz.</em></h2><div class="ppz-role">Product Designer</div></div>
+    <p>I designed and built this product from scratch. It’s an AI-powered presentation platform that turns ideas into professional, visually compelling presentations. Write a brief, get designed slides, then edit them online or in PowerPoint.</p>
+  </div>
+  <div class="ppz-stage rv">
+    <a class="ppz-win" href="https://pitchperfectz.com/" target="_blank" rel="noopener" aria-label="Visit pitchperfectz.com (opens in a new tab)">
+      <span class="ppz-bar"><i></i><i></i><i></i><b>pitchperfectz.com</b><em>Visit website ↗</em></span>
+      <img src="pitchperfectz/hero-editor.jpg?v=2" alt="The pitchperfectz slide editor with a proposal deck open" width="2348" height="1408" loading="lazy" decoding="async">
+    </a>
+    <ul class="ppz-facts"><li><b>130+</b>presentation templates</li><li><b>53</b>designs for any deck</li><li><b>161</b>single slides to add</li><li><b>4</b>formats: PowerPoint, template, PDF, web</li></ul>
+  </div>
+  <h3 class="ppz-h rv">From a brief to a finished deck in three steps</h3>
+  <div class="ppz-steps">
+    <article class="rv"><div class="ppz-shot"><img src="pitchperfectz/app-write.jpg?v=2" alt="Home screen with a presentation brief typed in" width="1174" height="704" loading="lazy" decoding="async"></div><span>01</span><h4>Write</h4><p>Type a brief, paste notes, speak, or upload a Word, PowerPoint or Excel file.</p></article>
+    <article class="rv d1"><div class="ppz-shot"><img src="pitchperfectz/app-design.jpg?v=2" alt="Slide editor with the Design panel open" width="1174" height="704" loading="lazy" decoding="async"></div><span>02</span><h4>Design</h4><p>Add a brand kit and change the whole look in one click. The words, charts and order stay.</p></article>
+    <article class="rv d2"><div class="ppz-shot"><img src="pitchperfectz/app-edit.jpg?v=2" alt="Slide editor with the Animate panel open" width="1174" height="704" loading="lazy" decoding="async"></div><span>03</span><h4>Edit and present</h4><p>Refine and animate every slide, present from the browser, or download it for PowerPoint.</p></article>
+  </div>
+  <h3 class="ppz-h rv">Templates inside the product</h3>
+  <div class="ppz-decks rv">
+    <figure><img src="pitchperfectz/deck-t-ci-freight.jpg" alt="Global logistics template, a cover and three slides" width="900" height="681" loading="lazy" decoding="async"><figcaption>Global logistics<span>Company profile</span></figcaption></figure>
+    <figure><img src="pitchperfectz/deck-t-startup.jpg" alt="Startup pitch template, a cover and three slides" width="900" height="681" loading="lazy" decoding="async"><figcaption>Startup pitch<span>Pitch deck</span></figcaption></figure>
+    <figure><img src="pitchperfectz/deck-t-st-talk.jpg" alt="Keynote with photos template, a cover and three slides" width="900" height="681" loading="lazy" decoding="async"><figcaption>Keynote with photos<span>Keynote and talk</span></figcaption></figure>
+    <figure><img src="pitchperfectz/deck-t-st-annual.jpg" alt="Annual report template, a cover and three slides" width="900" height="681" loading="lazy" decoding="async"><figcaption>Annual report<span>Report</span></figcaption></figure>
+  </div>
+  <div class="ppz-cta rv"><a class="btn pri" href="https://pitchperfectz.com/" target="_blank" rel="noopener">Visit pitchperfectz.com ↗</a><a class="btn gh" href="https://pitchperfectz.com/templates.html" target="_blank" rel="noopener">Browse the templates</a><small>Real product screens. Sample content shown.</small></div>
+</section>
+
 <section class="mfilm mtools" id="tools">
   <div class="sec-top rv">
-    <div><div class="lbl">Automation tools · built by me</div><h2 class="h">Tools I build to <em class="s g">design faster.</em></h2></div>
+    <div><div class="lbl pl"><b>Product 02</b>Automation tool · built by me</div><h2 class="h">My AI tool builds an <em class="s g">explainer video.</em></h2></div>
     <p>Beyond design, I build automation tools that speed up creative production, so more time goes into ideas and craft and less into repetitive steps.</p>
   </div>
   <div class="tl-card rv">
@@ -1951,7 +2034,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e,ob){e.f
 <section class="bwsec" id="website-builder" style="--ac:#f0b26b">
   <div class="bw-glow" aria-hidden="true"></div>
   <div class="sec-top rv">
-    <div><div class="bw-cat"><i>✦</i>AI tools I build<span>Brief2web</span></div><h2 class="h">My AI tool builds a website <em class="s g">in under a minute.</em></h2></div>
+    <div><div class="lbl pl"><b>Product 03</b>AI website builder · built by me</div><h2 class="h">My AI tool builds a website <em class="s g">in under a minute.</em></h2></div>
     <p>Brief2web is a tool I designed and built. Describe a business, and it creates a complete, responsive website automatically: layout, colours, typography, photos and copy.</p>
   </div>
   <ul class="bw-facts rv"><li><b>Under 1 min</b>brief to website</li><li><b>15</b>design styles</li><li><b>4 pages</b>desktop and mobile</li><li><b>1 click</b>for a full redesign</li></ul>
@@ -2101,6 +2184,12 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(e,ob){e.f
       <div class="xp-closed"><span class="xp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><b>2025 — Now</b><i>Senior Graphic &amp; Visual Designer</i></div>
       <div class="xp-open"><div class="ex-top"><span class="ex-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span class="ex-when">2025 — Now</span><span class="ex-tag live"><i></i>Current</span></div>
         <h3>Senior Graphic &amp; Visual Designer · Presentation Specialist</h3><p class="ex-co">Slidecraft Technologies — Presentations.AI · Bangalore</p><ul><li>Lead the design of enterprise presentations, branding and digital assets.</li><li>Build presentation templates, infographics and reusable design systems.</li><li>Create social media creatives, digital banners and marketing collateral for campaigns and brand launches.</li><li>Use AI-powered workflows in day-to-day design work to automate repetitive tasks, speed up production and scale output.</li><li>Partner with stakeholders and clients to gather briefs, present design directions and manage feedback through to final sign-off.</li><li>Mentor designers and lead quality reviews to deliver polished, on-brand work.</li></ul><div class="ex-chips"><span>Presentations</span><span>Social media</span><span>Marketing collateral</span><span>Stakeholder management</span><span>Client management</span><span>AI workflows</span><span>Design systems</span><span>Team lead</span></div></div>
+    </article>
+    <article class="xp" style="--c:#8fe3d6" tabindex="0">
+      <span class="xp-yr">AI</span>
+      <div class="xp-closed"><span class="xp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/><path d="M12 7l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span><b>Independent product</b><i>pitchperfectz</i></div>
+      <div class="xp-open"><div class="ex-top"><span class="ex-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/><path d="M12 7l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span><span class="ex-when"><a class="xp-link" href="https://pitchperfectz.com/" target="_blank" rel="noopener" aria-label="Visit pitchperfectz.com (opens in a new tab)">pitchperfectz</a></span><span class="ex-tag">Independent</span></div>
+        <h3>Founder &amp; Product Designer</h3><p class="ex-co"><a class="xp-link" href="https://pitchperfectz.com/" target="_blank" rel="noopener" aria-label="Visit pitchperfectz.com (opens in a new tab)">pitchperfectz ↗</a> · Independent product</p><ul><li>An AI-powered presentation platform designed to transform ideas into professional, visually compelling presentations.</li><li>An independent product, founded and designed by me.</li></ul><div class="ex-chips"><span>Product design</span><span>AI platform</span><span>Presentations</span></div></div>
     </article>
     <article class="xp" style="--c:#e9a8d6" tabindex="0">
       <span class="xp-yr">2019</span>
